@@ -1,0 +1,9 @@
+{
+  "name": "World Clock - Global Time Coordination",
+  "short_name": "World Clock",
+  "description": "Self-explanatory world clock with faceted navigation",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#3b82f6"
+}

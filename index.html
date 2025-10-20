@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>World Clock - Global Time Coordination</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#1e293b">
+</head>
+<body class="theme-light">
+    <!-- Header with Theme Toggle -->
+    <header class="header">
+        <div class="header__container">
+            <h1 class="header__title">
+                <svg class="icon__feathericons" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
+                    <circle cx="12" cy="12" r="10"/>
+                    <polyline points="12,6 12,12 16,14"/>
+                </svg>
+                World Clock
+            </h1>
+            <button class="theme-toggle" id="theme-toggle" title="Toggle theme" aria-label="Toggle between light and dark themes">
+                <svg class="sun-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                    <circle cx="12" cy="12" r="5"/>
+                    <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>
+                </svg>
+                <svg class="moon-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" style="display: none;">
+                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+                </svg>
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main">
+        <div class="main__container">
+            <!-- Faceted Navigation Sidebar -->
+            <aside class="facets" id="facets" role="navigation" aria-label="Time zone filters">
+                <div class="facets__header">
+                    <h2 class="facets__title">Filter by Region</h2>
+                    <button class="facets__clear" id="clear-filters" aria-label="Clear all filters">
+                        <svg class="icon__feathericons" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                            <line x1="18" y1="6" x2="6" y2="18"/>
+                            <line x1="6" y1="6" x2="18" y2="18"/>
+                        </svg>
+                        Clear All
+                    </button>
+                </div>
+                
+                <!-- Search Filter -->
+                <div class="facet-group">
+                    <label class="facet-group__label" for="search-filter">Quick Search</label>
+                    <div class="search-input">
+                        <svg class="icon__feathericons search-input__icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                            <circle cx="11" cy="11" r="8"/>
+                            <path d="m21 21-4.35-4.35"/>
+                        </svg>
+                        <input type="text" id="search-filter" class="search-input__field" placeholder="Search cities..." aria-describedby="search-help">
+                    </div>
+                    <small id="search-help" class="facet-group__help">Type city name to filter</small>
+                </div>
+
+                <!-- Region Facets -->
+                <div class="facet-group">
+                    <h3 class="facet-group__label">Regions</h3>
+                    <div class="facet-list" id="region-facets">
+                        <label class="facet-item">
+                            <input type="checkbox" class="facet-item__checkbox" value="America" data-facet="region">
+                            <span class="facet-item__label">Americas</span>
+                            <span class="facet-item__count" id="count-America">(12)</span>
+                        </label>
+                        <label class="facet-item">
+                            <input type="checkbox" class="facet-item__checkbox" value="Europe" data-facet="region">
+                            <span class="facet-item__label">Europe</span>
+                            <span class="facet-item__count" id="count-Europe">(8)</span>
+                        </label>
+                        <label class="facet-item">
+                            <input type="checkbox" class="facet-item__checkbox" value="Asia" data-facet="region">
+                            <span class="facet-item__label">Asia</span>
+                            <span class="facet-item__count" id="count-Asia">(10)</span>
+                        </label>
+                        <label class="facet-item">
+                            <input type="checkbox" class="facet-item__checkbox" value="Africa" data-facet="region">
+                            <span class="facet-item__label">Africa</span>
+                            <span class="facet-item__count" id="count-Africa">(4)</span>
+                        </label>
+                        <label class="facet-item">
+                            <input type="checkbox" class="facet-item__checkbox" value="Australia" data-facet="region">
+                            <span class="facet-item__label">Oceania</span>
+                            <span class="facet-item__count" id="count-Australia">(3)</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Business Hours Facet -->
+                <div class="facet-group">
+                    <h3 class="facet-group__label">Business Hours</h3>
+                    <div class="facet-list">
+                        <label class="facet-item">
+                            <input type="checkbox" class="facet-item__checkbox" value="business" data-facet="hours">
+                            <span class="facet-item__label">Business Hours (9-17)</span>
+                            <span class="facet-item__count" id="count-business">(0)</span>
+                        </label>
+                        <label class="facet-item">
+                            <input type="checkbox" class="facet-item__checkbox" value="weekend" data-facet="hours">
+                            <span class="facet-item__label">Weekend</span>
+                            <span class="facet-item__count" id="count-weekend">(0)</span>
+                        </label>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Clock Cards Grid -->
+            <section class="content" role="main">
+                <div class="content__header">
+                    <h2 class="content__title" id="results-title">World Time Zones</h2>
+                    <div class="content__controls">
+                        <span class="results-count" id="results-count">37 time zones</span>
+                        <button class="add-timezone-btn" id="add-timezone" aria-label="Add custom time zone">
+                            <svg class="icon__feathericons" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                <line x1="12" y1="5" x2="12" y2="19"/>
+                                <line x1="5" y1="12" x2="19" y2="12"/>
+                            </svg>
+                            Add Zone
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Loading State -->
+                <div class="loading-state" id="loading-state" style="display: none;">
+                    <div class="loading-spinner"></div>
+                    <p class="loading-text">Loading time zones...</p>
+                </div>
+
+                <!-- Clock Cards Grid -->
+                <div class="cards-grid" id="cards-grid" role="grid">
+                    <!-- Clock cards will be dynamically populated -->
+                </div>
+
+                <!-- Empty State -->
+                <div class="empty-state" id="empty-state" style="display: none;">
+                    <svg class="empty-state__icon" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <circle cx="11" cy="11" r="8"/>
+                        <path d="m21 21-4.35-4.35"/>
+                    </svg>
+                    <h3 class="empty-state__title">No time zones found</h3>
+                    <p class="empty-state__message">Try adjusting your filters or search terms</p>
+                    <button class="empty-state__action" onclick="clearAllFilters()">Clear Filters</button>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Add Timezone Modal -->
+    <div class="modal" id="add-timezone-modal" style="display: none;" role="dialog" aria-labelledby="modal-title" aria-modal="true">
+        <div class="modal__backdrop" onclick="closeModal()"></div>
+        <div class="modal__content">
+            <div class="modal__header">
+                <h3 class="modal__title" id="modal-title">Add Custom Time Zone</h3>
+                <button class="modal__close" onclick="closeModal()" aria-label="Close modal">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <line x1="18" y1="6" x2="6" y2="18"/>
+                        <line x1="6" y1="6" x2="18" y2="18"/>
+                    </svg>
+                </button>
+            </div>
+            <form class="modal__form" id="add-timezone-form">
+                <div class="form-group">
+                    <label for="timezone-select" class="form-label">Select Time Zone</label>
+                    <select id="timezone-select" class="form-select" required>
+                        <option value="">Choose a time zone...</option>
+                        <!-- Options will be populated dynamically -->
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="custom-label" class="form-label">Custom Label (Optional)</label>
+                    <input type="text" id="custom-label" class="form-input" placeholder="e.g., Home Office">
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn btn--secondary" onclick="closeModal()">Cancel</button>
+                    <button type="submit" class="btn btn--primary">Add Time Zone</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
